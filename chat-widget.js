@@ -117,4 +117,14 @@
     close: function () { toggle(false); },
     bots: BOTS
   };
+
+  // WhatsApp / IG deep link: ?ai=01 or #ai opens the correct bot tab automatically.
+  try {
+    var qs = new URLSearchParams(location.search);
+    var ai = qs.get('ai') || (location.hash === '#ai' ? '01' : '');
+    if (ai) {
+      var wanted = /^\d{2}$/.test(ai) ? ai : (BOTS[0] && BOTS[0].key);
+      window.YizhiChat.open(wanted);
+    }
+  } catch (e) {}
 })();
