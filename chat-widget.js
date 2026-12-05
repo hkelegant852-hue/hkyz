@@ -1,12 +1,8 @@
-/*YZ_OK*//* 雅緻全屋定製 ELEGANT HK｜AI 客服 loader v3.2 2026-12-04｜優先新 app（v3.2 版面精簡 widget）＋舊 app 後備＋重試＋script 後備＋WhatsApp 最後防線 */
+/*YZ_OK*//* 雅緻全屋定製 ELEGANT HK｜AI 客服 loader v3.3 2026-12-05｜對外統一連結：新 app 單一來源＋重試＋script 後備＋WhatsApp 最後防線 */
 (function(){
-  var HOSTS=[
-    {h:'https://yizhi-bot-dsl-23247.app.workbuddy.host',q:'?sharecode=UR6Q6QKVK6'},
-    {h:'https://yizhi-bot-dsl.app.workbuddy.host',q:'?sharecode=K526FCORMV'}
-  ];
-  var idx=0;
-  function b(){return HOSTS[idx]}
-  function url(p){var x=b();return x.h+p+x.q}
+  var HOST='https://yizhi-bot-dsl-23247.app.workbuddy.host';
+  var Q='?sharecode=UR6Q6QKVK6';
+  function url(p){return HOST+p+Q}
   function fb(){
     if(document.getElementById('yz-fb'))return;
     var a=document.createElement('a');a.id='yz-fb';
@@ -21,8 +17,7 @@
   function main(n){
     grab(url('/chat-widget.js'),'YizhiChat').then(function(){if(!window.YizhiChat)throw new Error('noglobal')}).catch(function(){
       if(n<2){setTimeout(function(){main(n+1)},700);return;}
-      if(idx+1<HOSTS.length){idx++;setTimeout(function(){go(0)},300);return;}
-      var s=document.createElement('script');s.src=HOSTS[0].h+'/chat-widget.js'+HOSTS[0].q;
+      var s=document.createElement('script');s.src=url('/chat-widget.js');
       s.onload=function(){if(!window.YizhiChat)fb()};s.onerror=fb;document.head.appendChild(s);
     });
   }
